@@ -96,7 +96,7 @@ not assumed. Never add a nonexistent context to a live ruleset.
 | `agents-tools/github-workflows` | `policy / policy`, `result` | `vX.Y.Z` / `v*` |
 | `agents-tools/core` | `policy / policy`, `validate / result` | `X.Y.Z` / `[0-9]*.[0-9]*.[0-9]*` |
 | `agents-tools/cli` | `policy / policy`, `validate / result` | `X.Y.Z` / `[0-9]*.[0-9]*.[0-9]*` |
-| `agents-tools/homebrew-tap` | `policy / policy`, `homebrew / homebrew` | None |
+| `agents-tools/homebrew-tap` | `policy / policy`, `homebrew / homebrew`, `cask` | None |
 | `agents-tools/agents-tools.github.io` | `policy / policy`, `site` | None |
 | `agents-tools/.github-private` | `policy / policy` | None |
 | `skill-cli/.github` | `policy / policy`, `check` | `vX.Y.Z` / `v*` |
@@ -293,7 +293,8 @@ A pending adoption remains reported drift, never an implicit exemption.
       ],
       "required_checks": [
         "policy / policy",
-        "homebrew / homebrew"
+        "homebrew / homebrew",
+        "cask"
       ],
       "release_tag_patterns": []
     },
