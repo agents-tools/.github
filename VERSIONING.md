@@ -102,10 +102,10 @@ the release owners and checklists in the [members table](#members).
 
 ## Family release order
 
-The agents family releases in dependency order: **core → both CLIs → both
-Homebrew taps**. Each releasing repository has its own version. A change
-releases only the affected dependency chain; versions need not match across
-repositories.
+The Agents app and both CLIs consume core. Publish the affected core revision
+before releasing a dependent product. Update each Homebrew tap after the
+product it distributes is published. Each releasing repository has its own
+version, and a change releases only the affected dependency chain.
 
 Both `.github` standards and `agents-tools/github-workflows` release
 independently, starting at `v0.1.0`. They publish signed, annotated SemVer tags
@@ -125,10 +125,11 @@ is in progress, members pin its commits by SHA alone.
 | `agents-tools/.github` | Git tag | `vX.Y.Z` | This policy and the [consumer real-run gate](docs/reference/workflow-integration.md#adopt-and-update-pins) |
 | `agents-tools/github-workflows` | Git tag | `vX.Y.Z` | [Shared workflows](https://github.com/agents-tools/github-workflows) and the consumer real-run gate |
 | `agents-tools/core` | Git tag | `X.Y.Z` | [Core release checklist](https://github.com/agents-tools/core/blob/master/Documentation/Reference/Release.md) |
+| `agents-tools/app` | App target Release `MARKETING_VERSION` in `Agents.xcodeproj` | `vX.Y.Z` | [Agents App release procedure](https://github.com/agents-tools/app/blob/master/Documentation/Release.md) |
 | `agents-tools/cli` | `BuildInfo.version` in `Sources/CLI/EntryPoint.swift` | `X.Y.Z` | [agents release checklist](https://github.com/agents-tools/cli/blob/master/Documentation/Reference/Release.md) |
 | `skill-cli/.github` | Git tag | `vX.Y.Z` | [Standard README](https://github.com/skill-cli/.github/blob/master/README.md) and the [consumer real-run gate](docs/reference/workflow-integration.md#adopt-and-update-pins) |
 | `skill-cli/cli` | `BuildInfo.version` in `Sources/CLI/EntryPoint.swift` | `vX.Y.Z` | [skill release checklist](https://github.com/skill-cli/cli/blob/master/Documentation/Reference/Release.md) |
-| `agents-tools/homebrew-tap` | Upstream CLI version in each formula | None of its own | [agents tap](https://github.com/agents-tools/homebrew-tap#readme); formula validation in the agents checklist |
+| `agents-tools/homebrew-tap` | Published app version in the cask and upstream CLI version in each formula | None of its own | [agents tap](https://github.com/agents-tools/homebrew-tap#readme) |
 | `skill-cli/homebrew-tap` | Upstream CLI version in each formula | None of its own | [skill tap](https://github.com/skill-cli/homebrew-tap#readme); formula validation in the skill checklist |
 
 Do not introduce a duplicate version declaration into core or a tap. Every
