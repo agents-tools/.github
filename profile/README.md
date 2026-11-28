@@ -6,9 +6,14 @@
 
 <p align="center"><a href="https://agents-tools.github.io/">Documentation</a> · <a href="https://github.com/agents-tools/.github/blob/master/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/agents-tools/.github/blob/master/SECURITY.md">Security</a> · <a href="https://github.com/agents-tools/.github/blob/master/SUPPORT.md">Support</a></p>
 
-<h2>Get started</h2>
+<h2>Install Agents</h2>
 
 ```sh
+# macOS app
+brew install --cask agents-tools/tap/agents-app
+# Or open the latest release to download the macOS app
+open https://github.com/agents-tools/app/releases/latest
+# Command-line tool
 brew install agents-tools/tap/agents
 agents skills add owner/repo name
 agents skills list
@@ -17,6 +22,7 @@ agents skills list
 <h2>Use agents</h2>
 
 <table>
+<tr><td><img src="https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png" width="40" height="40" alt="app icon"></td><td><strong><a href="https://github.com/agents-tools/app">app</a></strong><br>Manage agent configuration on macOS 15 or later and review changes before applying them.</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/agents-tools/cli/HEAD/.github/assets/logo/logo.png" width="40" height="40" alt="cli icon"></td><td><strong><a href="https://github.com/agents-tools/cli">cli</a></strong><br>The agents command: add skills and instructions from local paths, Git repositories or well-known indexes, write them for each agent, restore them from the lock and watch sources for changes.</td></tr>
 </table>
 
@@ -30,7 +36,7 @@ agents skills list
 <h2>Install</h2>
 
 <table>
-<tr><td><img src="https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png" width="40" height="40" alt="homebrew-tap icon"></td><td><strong><a href="https://github.com/agents-tools/homebrew-tap">homebrew-tap</a></strong><br>Install agents with Homebrew.</td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/agents-tools/.github/HEAD/profile/assets/icon.png" width="40" height="40" alt="homebrew-tap icon"></td><td><strong><a href="https://github.com/agents-tools/homebrew-tap">homebrew-tap</a></strong><br>Install the Agents macOS app and command-line tool with Homebrew.</td></tr>
 </table>
 
 <h2>Learn</h2>
