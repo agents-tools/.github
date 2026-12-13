@@ -108,7 +108,7 @@ review the contact sheet and Icon Composer document before copying assets.
 | --- | --- |
 | `web/avatar-1024.png` | `profile/assets/avatar.png` |
 | `web/icon-512.png` | `profile/assets/icon.png` and agents-tools/cli's `.github/assets/logo/logo.png` |
-| `core.svg`, `core.png` | agents-tools/core's `.github/assets/logo/logo.svg` and `.github/assets/logo/logo.png` |
+| `agents-core.svg`, `agents-core.png` | agents-tools/agents-core's `.github/assets/logo/logo.svg` and `.github/assets/logo/logo.png` |
 
 For each consumed copy, record its repository, path, generator output and
 SHA-256 in `.github/design/icons/*/provenance.json`, together with the skill,
