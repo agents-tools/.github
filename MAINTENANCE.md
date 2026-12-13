@@ -94,7 +94,7 @@ not assumed. Never add a nonexistent context to a live ruleset.
 | --- | --- | --- |
 | `agents-tools/.github` | `policy / policy`, `check` | `vX.Y.Z` / `v*` |
 | `agents-tools/github-workflows` | `policy / policy`, `result` | `vX.Y.Z` / `v*` |
-| `agents-tools/core` | `policy / policy`, `validate / result` | `X.Y.Z` / `[0-9]*.[0-9]*.[0-9]*` |
+| `agents-tools/agents-core` | `policy / policy`, `validate / result` | `X.Y.Z` / `[0-9]*.[0-9]*.[0-9]*` |
 | `agents-tools/cli` | `policy / policy`, `validate / result` | `X.Y.Z` / `[0-9]*.[0-9]*.[0-9]*` |
 | `agents-tools/homebrew-tap` | `policy / policy`, `homebrew / homebrew`, `cask` | None |
 | `agents-tools/agents-tools.github.io` | `policy / policy`, `site` | None |
@@ -109,7 +109,7 @@ The 2026-10-19 audits observed `Swift Package` and `validate-commit-messages`
 in core, `Swift CLI` and `validate-commit-messages` in both CLIs, and no check
 contexts in either tap. The table defines their replacement interfaces.
 
-Core and both CLIs use the shared package validation aggregate. Taps call the
+`agents-core` and both CLIs use the shared package validation aggregate. Taps call the
 shared Homebrew job with caller ID `homebrew`, producing `homebrew / homebrew`
 for formula validation, installation and tests. Each public `.github` repository
 retains its `check` aggregate over its shared organization check; the workflow
@@ -243,7 +243,7 @@ A pending adoption remains reported drift, never an implicit exemption.
         "refs/tags/v*"
       ]
     },
-    "agents-tools/core": {
+    "agents-tools/agents-core": {
       "default_branch": "master",
       "description": "Swift libraries behind agents and skill: sources, locks, skills, instructions and watch.",
       "topics": [
@@ -417,7 +417,7 @@ their checker tests and action pins. Consumers advance workflow pins through
 reviewed PRs after a representative run at the exact proposed commit. Pin lag
 alone is not a failed required check. See the integration guide for adoption.
 
-Core, both CLIs and both taps are MIT-licensed. Each ships its own LICENSE;
+`agents-core`, both CLIs and both taps are MIT-licensed. Each ships its own LICENSE;
 GitHub does not inherit licenses. Preserve existing copyright and third-party
 notices. Formula license metadata describes the packaged tool, not the tap's
 own license. Community fallback and local build instructions retain the

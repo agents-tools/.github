@@ -102,7 +102,7 @@ the release owners and checklists in the [members table](#members).
 
 ## Family release order
 
-The Agents app and both CLIs consume core. Publish the affected core revision
+The Agents app and both CLIs consume agents-core. Publish the affected agents-core revision
 before releasing a dependent product. Update each Homebrew tap after the
 product it distributes is published. Each releasing repository has its own
 version, and a change releases only the affected dependency chain.
@@ -124,7 +124,7 @@ is in progress, members pin its commits by SHA alone.
 | --- | --- | --- | --- |
 | `agents-tools/.github` | Git tag | `vX.Y.Z` | This policy and the [consumer real-run gate](docs/reference/workflow-integration.md#adopt-and-update-pins) |
 | `agents-tools/github-workflows` | Git tag | `vX.Y.Z` | [Shared workflows](https://github.com/agents-tools/github-workflows) and the consumer real-run gate |
-| `agents-tools/core` | Git tag | `X.Y.Z` | [Core release checklist](https://github.com/agents-tools/core/blob/master/Documentation/Reference/Release.md) |
+| `agents-tools/agents-core` | Git tag | `X.Y.Z` | [agents-core release checklist](https://github.com/agents-tools/agents-core/blob/master/Documentation/Reference/Release.md) |
 | `agents-tools/app` | App target Release `MARKETING_VERSION` in `Agents.xcodeproj` | `vX.Y.Z` | [Agents App release procedure](https://github.com/agents-tools/app/blob/master/Documentation/Release.md) |
 | `agents-tools/cli` | `BuildInfo.version` in `Sources/CLI/EntryPoint.swift` | `X.Y.Z` | [agents release checklist](https://github.com/agents-tools/cli/blob/master/Documentation/Reference/Release.md) |
 | `skill-cli/.github` | Git tag | `vX.Y.Z` | [Standard README](https://github.com/skill-cli/.github/blob/master/README.md) and the [consumer real-run gate](docs/reference/workflow-integration.md#adopt-and-update-pins) |
@@ -132,8 +132,8 @@ is in progress, members pin its commits by SHA alone.
 | `agents-tools/homebrew-tap` | Published app version in the cask and upstream CLI version in each formula | None of its own | [agents tap](https://github.com/agents-tools/homebrew-tap#readme) |
 | `skill-cli/homebrew-tap` | Upstream CLI version in each formula | None of its own | [skill tap](https://github.com/skill-cli/homebrew-tap#readme); formula validation in the skill checklist |
 
-Do not introduce a duplicate version declaration into core or a tap. Every
-releasing member (core, both CLIs, both `.github` standards and
+Do not introduce a duplicate version declaration into agents-core or a tap. Every
+releasing member (agents-core, both CLIs, both `.github` standards and
 `agents-tools/github-workflows`) maintains `CHANGELOG.md` under the common
 changelog policy above.
 
@@ -176,10 +176,10 @@ validation. Prerelease conventions remain member-owned.
 
 ## Dependency rules
 
-During development a CLI may follow core's development branch as its member
-policy permits. Before release, it selects a published core version and updates
-its manifest and lockfile together. During core `0.x`, members depend on core
-with a minor-bounded range; from core `1.x`, compatible ranges stop at the
+During development a CLI may follow agents-core's development branch as its member
+policy permits. Before release, it selects a published agents-core version and updates
+its manifest and lockfile together. During agents-core `0.x`, members depend on agents-core
+with a minor-bounded range; from agents-core `1.x`, compatible ranges stop at the
 next major. Follow the linked checklists for resolution and migration
 validation.
 
@@ -193,12 +193,12 @@ at the accepted commit, using fresh build paths, no caches and no cancellation
 of running or queued releases. Development CI is not release validation.
 
 The linked member checklists own build, executable smoke, artifact, signature,
-consumer and tap installation checks. Release core first; update and validate
+consumer and tap installation checks. Release agents-core first; update and validate
 each CLI against it; publish both CLI releases before the coordinated tap
 updates. Taps document formula changes, selected upstream release, archive
 digest and validation in their PRs; they do not publish an independent CLI
 changelog or release version.
 
-Record the source commits, core pin, release identities, archive digests and
+Record the source commits, agents-core pin, release identities, archive digests and
 installation results in the release handoff. Publishing any release or tap
 update requires its normal maintainer authorization.

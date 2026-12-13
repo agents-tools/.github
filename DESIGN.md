@@ -131,7 +131,7 @@ hexagon of glass. `agents` equips that shell with skills and instructions —
 and lives in a shell itself.
 
 Reusable libraries use the framework icon style instead of the app icon
-style, so a visitor can tell a tool from a component. The core library is an
+style, so a visitor can tell a tool from a component. The `agents-core` library is an
 isometric slab of three bands, one per module, with the same star on its face.
 
 This file follows Google's [DESIGN.md format](https://github.com/google-labs-code/design.md)
@@ -249,9 +249,9 @@ change, which renderers merge over the base.
 | Field | Source |
 | --- | --- |
 | `owner` | The organization login, `agents-tools` |
-| `title` | The catalog entry's `title`, the repository's README title: `agents` for cli, `core` for core, `github-workflows` for shared workflows, `homebrew-tap` for the tap; the organization `name` for `.github` |
+| `title` | The catalog entry's `title`, the repository's README title: `agents` for cli, `agents-core` for agents-core, `github-workflows` for shared workflows, `homebrew-tap` for the tap; the organization `name` for `.github` |
 | `about` | The catalog entry's `about`, the repository's About sentence and README tagline, complete and unchanged |
-| `icon` | The catalog entry's light-page icon: the agents app icon for cli, github-workflows, the tap and `.github`; the framework logo SVG for core |
+| `icon` | The catalog entry's light-page icon: the agents app icon for cli, github-workflows, the tap and `.github`; the framework logo SVG for agents-core |
 
 Each repository commits its card at
 `.github/assets/social-preview/social-preview.png`. Render and check it locally
@@ -439,7 +439,7 @@ The website maps its roles to tokens and defines no colors or faces of its own.
     }
   },
   "icons": {
-    "core": {
+    "agents-core": {
       "hue": 274,
       "mode": "glow",
       "bands": 3,
@@ -468,4 +468,4 @@ The website maps its roles to tokens and defines no colors or faces of its own.
 | Icon provenance and regeneration | `.github/design/icons/agents/provenance.json` |
 | Organization avatar, 1024 px | `profile/assets/avatar.png` |
 | Profile mark, 512 px | `profile/assets/icon.png` |
-| Core framework logo | `.github/assets/logo/logo.svg` and `.github/assets/logo/logo.png` in agents-tools/core |
+| `agents-core` framework logo | `.github/assets/logo/logo.svg` and `.github/assets/logo/logo.png` in agents-tools/agents-core |
